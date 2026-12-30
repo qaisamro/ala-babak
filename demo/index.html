@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>على بابك — لوحة تشغيل الدفع عند الاستلام</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#121c30; --panel2:#16233c; --line:#24365a;
+    --text:#eef3fb; --muted:#9db1cf; --teal:#2dd4bf; --amber:#fbbf24;
+    --rose:#fb7185; --green:#34d399; --blue:#60a5fa; --violet:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:
+    radial-gradient(900px 500px at 85% -10%,#164e4a55,transparent),
+    radial-gradient(800px 500px at 0% 0%,#1e3a8a44,transparent),var(--bg);
+    color:var(--text);min-height:100vh}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px}
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .brand{display:flex;gap:14px;align-items:center}
+  .logo{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--teal),#0ea5e9);font-size:28px;color:#06231f;font-weight:900}
+  h1{margin:0;font-size:30px} h1 small{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-top:2px}
+  .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;
+    padding:8px 14px;color:var(--muted);font-size:13px}
+  .badge b{color:var(--teal)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:18px;padding:18px}
+  .card .label{color:var(--muted);font-size:13px}
+  .card .value{font-size:30px;font-weight:800;margin:6px 0 2px}
+  .card .sub{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .panel h2{margin:0 0 4px;font-size:18px}
+  .panel p{margin:0 0 14px;color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{color:var(--muted);text-align:right;font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+  td{padding:10px 8px;border-bottom:1px solid #1b2a47;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .new{background:#1d4ed833;color:var(--blue)} .confirmed{background:#0f766e33;color:var(--teal)}
+  .packed{background:#7c3aed33;color:var(--violet)} .out{background:#b4530933;color:var(--amber)}
+  .delivered{background:#065f4633;color:var(--green)} .failed{background:#9f123933;color:var(--rose)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+    border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13px}
+  button.active{background:var(--teal);color:#06231f;border-color:var(--teal);font-weight:700}
+  .zone{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #1b2a47}
+  .zone:last-child{border-bottom:none}
+  .zone .fee{font-weight:800} .zone .eta{color:var(--muted);font-size:12px}
+  .off{color:var(--rose);font-size:12px;font-weight:700}
+  .ledger{display:grid;gap:8px;font-size:14px}
+  .ledger div{display:flex;justify-content:space-between}
+  .ledger .total{border-top:1px dashed var(--line);padding-top:10px;font-weight:800;color:var(--teal)}
+  .wa{display:inline-block;background:#128c4a;color:#fff;text-decoration:none;font-size:12px;
+    font-weight:700;padding:5px 11px;border-radius:999px}
+  footer{margin-top:22px;color:var(--muted);font-size:13px;text-align:center}
+  .money{font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">ب</div>
+      <h1>على بابك <small>Ala Babak — تشغيل طلبات الدفع عند الاستلام في فلسطين والمنطقة</small></h1>
+    </div>
+    <div class="badge">بيانات تجريبية خيالية · <b>Demo</b></div>
+  </header>
+
+  <section class="cards">
+    <div class="card"><div class="label">طلبات اليوم</div><div class="value">8</div><div class="sub">من 3 مناطق توصيل</div></div>
+    <div class="card"><div class="label">خرجت للتوصيل</div><div class="value">3</div><div class="sub">مع سائقين اثنين</div></div>
+    <div class="card"><div class="label">نقد متوقع تحصيله</div><div class="value money">₪1,247</div><div class="sub">من الطلبات الجارية</div></div>
+    <div class="card"><div class="label">نسبة التسليم</div><div class="value">75%</div><div class="sub">محاولة أولى ناجحة</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>الطلبات</h2>
+      <p>آلة حالات محروسة: جديد ← مؤكد ← مغلف ← خرج للتوصيل ← تم التسليم / فشل / مرتجع</p>
+      <div class="filters" id="filters">
+        <button data-f="all" class="active">الكل</button>
+        <button data-f="new">جديد</button>
+        <button data-f="out">خرج للتوصيل</button>
+        <button data-f="delivered">تم التسليم</button>
+        <button data-f="failed">فشل</button>
+      </div>
+      <table>
+        <thead><tr><th>الطلب</th><th>الزبون</th><th>المنطقة</th><th>المجموع</th><th>الحالة</th><th></th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table>
+    </section>
+
+    <div style="display:grid;gap:14px;align-content:start">
+      <section class="panel">
+        <h2>مناطق التوصيل</h2>
+        <p>رسوم ومدة تقديرية قابلة للضبط لكل تاجر</p>
+        <div class="zone"><div>الضفة الغربية<div class="eta">١–٣ أيام</div></div><div class="fee money">₪20</div></div>
+        <div class="zone"><div>القدس<div class="eta">١–٣ أيام</div></div><div class="fee money">₪30</div></div>
+        <div class="zone"><div>الداخل ٤٨<div class="eta">٢–٥ أيام</div></div><div class="fee money">₪60</div></div>
+        <div class="zone"><div>غزة<div class="eta">مكان محجوز قابل للضبط</div></div><div class="off">غير مفعّلة</div></div>
+        <div class="zone"><div>شحن مجاني<div class="eta">للطلبات فوق الحد</div></div><div class="fee money">₪200+</div></div>
+      </section>
+
+      <section class="panel">
+        <h2>تسوية النقد — جولة عمر</h2>
+        <p>المتوقع مقابل المحصّل فعلياً</p>
+        <div class="ledger">
+          <div><span>طلبات مسلّمة</span><b>3</b></div>
+          <div><span>النقد المتوقع</span><b class="money">₪897.00</b></div>
+          <div><span>النقد المحصّل</span><b class="money">₪897.00</b></div>
+          <div><span>رسوم المنصة (3%)</span><b class="money">−₪26.91</b></div>
+          <div class="total"><span>مستحق التاجر</span><span class="money">₪870.09</span></div>
+          <div><span>الحالة</span><b style="color:var(--green)">متوازنة ✓</b></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>ala-babak · مكتبة JavaScript بلا تبعيات · جميع الأسماء والأرقام في هذه الصفحة خيالية</footer>
+</div>
+
+<script>
+  const orders = [
+    {id:"AB-1008", name:"ليلى حداد",   zone:"الضفة الغربية", total:"₪438.00", status:"out",       label:"خرج للتوصيل"},
+    {id:"AB-1007", name:"سامي ناصر",   zone:"القدس",         total:"₪215.00", status:"new",       label:"جديد"},
+    {id:"AB-1006", name:"ريم عودة",    zone:"الداخل ٤٨",     total:"₪594.00", status:"out",       label:"خرج للتوصيل"},
+    {id:"AB-1005", name:"كريم شاهين",  zone:"الضفة الغربية", total:"₪149.00", status:"delivered", label:"تم التسليم"},
+    {id:"AB-1004", name:"هبة منصور",   zone:"الضفة الغربية", total:"₪320.00", status:"delivered", label:"تم التسليم"},
+    {id:"AB-1003", name:"طارق زيدان",  zone:"القدس",         total:"₪428.00", status:"delivered", label:"تم التسليم"},
+    {id:"AB-1002", name:"نور الدين",    zone:"الداخل ٤٨",     total:"₪260.00", status:"failed",    label:"فشل — تعذّر الوصول"},
+    {id:"AB-1001", name:"دينا خليل",   zone:"الضفة الغربية", total:"₪185.00", status:"new",       label:"جديد"}
+  ];
+  const tbody = document.getElementById("orders");
+  function render(filter){
+    tbody.innerHTML = orders
+      .filter(o => filter === "all" || o.status === filter)
+      .map(o => `<tr>
+        <td><b>${o.id}</b></td><td>${o.name}</td><td>${o.zone}</td>
+        <td class="money">${o.total}</td>
+        <td><span class="pill ${o.status}">${o.label}</span></td>
+        <td><a class="wa" href="#" onclick="return false" title="قالب واتساب تجريبي">واتساب</a></td>
+      </tr>`).join("");
+  }
+  document.getElementById("filters").addEventListener("click", (e) => {
+    if (e.target.tagName !== "BUTTON") return;
+    document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+    render(e.target.dataset.f);
+  });
+  render("all");
+</script>
+</body>
+</html>

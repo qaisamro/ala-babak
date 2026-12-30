@@ -1,0 +1,49 @@
+{
+  "author": "Qais Ahmad Amro",
+  "bugs": {
+    "url": "https://github.com/qaisamro/ala-babak/issues"
+  },
+  "description": "Cash-on-delivery operations core for Palestine/MENA merchants: order state machine, delivery zones, courier run sheets, cash reconciliation, WhatsApp templates.",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./index.d.ts"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "README.md",
+    "README.ar.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/qaisamro/ala-babak",
+  "keywords": [
+    "cod",
+    "cash-on-delivery",
+    "palestine",
+    "mena",
+    "ecommerce",
+    "logistics",
+    "whatsapp",
+    "arabic",
+    "rtl"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "ala-babak",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qaisamro/ala-babak.git"
+  },
+  "scripts": {
+    "example": "node examples/basic.mjs",
+    "test": "node --test"
+  },
+  "type": "module",
+  "types": "index.d.ts",
+  "version": "0.1.0"
+}
