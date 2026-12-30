@@ -11,7 +11,7 @@ that workflow properly: a guarded order state machine, configurable
 delivery zones, courier run sheets, a cash reconciliation ledger, and
 Arabic/English WhatsApp message templates.
 
-> العربية: [README.ar.md](README.ar.md) · Demo: open `demo/index.html`
+> العربية: [README.ar.md](README.ar.md) · Demo: [live demo](https://qaisamro.github.io/ala-babak/demo/)
 
 ## Features
 

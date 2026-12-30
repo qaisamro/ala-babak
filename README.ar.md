@@ -10,7 +10,7 @@ JavaScript صغيرة بلا أي تبعيات تنمذج هذا الأسلوب 
 محروسة للطلبات، مناطق توصيل قابلة للضبط، كشوف جولات للسائقين، دفتر
 تسوية نقد، وقوالب رسائل واتساب بالعربية والإنجليزية.
 
-> English: [README.md](README.md) · العرض التجريبي: افتح `demo/index.html`
+> English: [README.md](README.md) · العرض التجريبي: [العرض الحي](https://qaisamro.github.io/ala-babak/demo/)
 
 ## المميزات
 
